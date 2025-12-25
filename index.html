@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Практика 12 — Галерея артефактов</title>
+
+  <link rel="stylesheet" href="./css/style.css" />
+  <script type="module" src="./js/script.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="header__row">
+      <h1 class="logo">Галерея артефактов</h1>
+      <div class="header__actions">
+        <button class="btn btn--ghost" id="theme-toggle" type="button">Тема</button>
+      </div>
+    </div>
+
+    <section class="add-form" aria-label="Добавление артефакта">
+      <input class="input" id="artifact-title" placeholder="Название" />
+      <input class="input" id="artifact-category" placeholder="Категория" />
+
+      <select class="input" id="artifact-image" aria-label="Изображение">
+        <option value="./assets/images/map.webp">Карта</option>
+        <option value="./assets/images/space.webp">Космический модуль</option>
+        <option value="./assets/images/arch.webp">Архитектурный макет</option>
+      </select>
+
+      <button class="btn" id="add-btn" type="button">Добавить</button>
+
+      <textarea class="input input--textarea add-form__desc" id="artifact-description" placeholder="Описание (необязательно)"></textarea>
+    </section>
+
+    <section class="toolbar" aria-label="Фильтры и режимы">
+      <input class="input input--search" id="search-input" placeholder="Поиск по названию, категории, описанию..." />
+
+      <div class="tabs" id="controls">
+        <select class="input input--select" id="category-filter" aria-label="Фильтр категории">
+          <option value="__all">Все категории</option>
+        </select>
+
+        <select class="input input--select" id="sort-select" aria-label="Сортировка">
+          <option value="new">Сначала новые</option>
+          <option value="old">Сначала старые</option>
+          <option value="az">По названию A–Z</option>
+          <option value="za">По названию Z–A</option>
+        </select>
+
+        <div class="tabs__group" role="tablist" aria-label="Фильтр избранного">
+          <button class="tab tab--active" id="filter-all" type="button">Все</button>
+          <button class="tab" id="filter-fav" type="button">Избранные</button>
+        </div>
+
+        <div class="tabs__group" role="tablist" aria-label="Режим отображения">
+          <button class="tab tab--active" id="view-cards" type="button">Карточки</button>
+          <button class="tab" id="view-table" type="button">Таблица</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="banner banner--hidden" id="banner" role="alert"></div>
+  </header>
+
+  <main class="main">
+    <section id="cards-section" aria-label="Карточки">
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <section id="table-section" class="is-hidden" aria-label="Таблица">
+      <div class="table-wrap">
+        <table class="table" id="artifact-table">
+          <thead>
+            <tr>
+              <th>Название</th>
+              <th>Категория</th>
+              <th>Описание</th>
+              <th>Дата добавления</th>
+              <th>Избранное</th>
+              <th>Действия</th>
+            </tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal modal--hidden" id="modal" aria-hidden="true">
+    <div class="modal__backdrop" data-close="true"></div>
+    <div class="modal__content" role="dialog" aria-modal="true" aria-label="Просмотр артефакта">
+      <button aria-label="Закрыть" class="modal__close" id="modal-close" type="button">×</button>
+      <img class="modal__image" id="modal-image" alt="" />
+      <h2 class="modal__title" id="modal-title"></h2>
+      <p class="modal__category" id="modal-category"></p>
+      <p class="modal__meta" id="modal-created"></p>
+      <p class="modal__desc" id="modal-description"></p>
+    </div>
+  </div>
+</body>
+</html>
